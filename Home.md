@@ -67,9 +67,9 @@ Source code of samples can be provided.
 
 
 ## Documentation 
-[Player SDK](Home/Player-SDK/Overview)
+[Player SDK](Home/Player-SDK/Player-SDK)
 
-[Encoder SDK](Home/Encoder-SDK/Overview)
+[Encoder SDK](Home/Encoder-SDK/Encoder-SDK)
 
-[Cloud SDK](Home/Cloud-SDK/Overview)
+[Cloud SDK](Home/Cloud-SDK/Cloud-SDK)
 

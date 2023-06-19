@@ -127,3 +127,9 @@ CloudPlayerSDK object or a ready-made RTMP(S) URL obtained through the correspon
     mediaCapture.close()
 ```    
 
+## Documentation and examples ##
+1. For more information about the backward audio channel, see the wiki
+   https://github.com/mts-ai/VSAAS.Media.SDK.Android/wiki
+
+2. A example of working with the backward audio channel can be found here
+   https://github.com/mts-ai/VSAAS.Media.SDK.Android/tree/master/CloudSDK/src/streamland_player
