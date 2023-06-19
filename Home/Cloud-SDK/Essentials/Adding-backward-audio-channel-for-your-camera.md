@@ -63,8 +63,6 @@ CloudPlayerSDK object or a ready-made RTMP(S) URL obtained through the correspon
     mediaCaptureConfig.setStreamType(MediaCaptureConfig.StreamerTypes.STREAM_TYPE_RTMP_PUBLISH.val());
     mediaCaptureConfig.setStreaming(true);
 
-    mediaCaptureConfig.setUrl(MediaCaptureConfig.StreamerTypes.STREAM_TYPE_RTMP_PUBLISH.val(), rtmpUrl);
-
     // change audio input
     AudioManager audio_manager = (AudioManager) getApplicationContext().getSystemService(Context.AUDIO_SERVICE);
     audio_manager.setMode(AudioManager.MODE_IN_COMMUNICATION);
@@ -75,11 +73,24 @@ CloudPlayerSDK object or a ready-made RTMP(S) URL obtained through the correspon
     // rtmp publish url
     mediaCaptureConfig.setUrl(rtmpUrl);
 
+    // if you want to start without sound
+    //mediaCaptureConfig.setAudioMute(true);
+
     mediaCapture.Open(mediaCaptureConfig, new MediaCaptureCallback() {
         @Override
         public int OnCaptureStatus(int arg) {
             MediaCapture.CaptureNotifyCodes status = MediaCapture.CaptureNotifyCodes.forValue(arg);
-            // handle, if need
+            Log.i(TAG, "MediaCapture: status: " + status);
+            switch (status) {
+                case CAP_STARTED:
+                    isBackwardStarted = true;
+                    break;
+                case CAP_STOPPED:
+                    isBackwardStarted = false;
+                    break;
+                default:
+                    break;
+            }
             return 0;
         }
 
@@ -91,14 +102,24 @@ CloudPlayerSDK object or a ready-made RTMP(S) URL obtained through the correspon
     });
 ```
 
-4. Getting started audio backward channel and audio data transmission
+4. Getting started audio backward channel and audio data transfer
 ```Java    
-    mediaCapture.StartStreaming();
+    mediaCapture.Start();
 ```
 
-5. Stopping the audio backward channel and audio data transmission
+5. Starting audio data transfer
 ```Java    
-    mediaCapture.StopStreaming();
+    mediaCapture.getConfig().setAudioMute(false)
+```    
+
+6. Stop audio data transfer
+```Java    
+    mediaCapture.getConfig().setAudioMute(true)
+```    
+
+5. Stopping the audio backward channel and audio data transfer
+```Java    
+    mediaCapture.Stop();
 ```
 
 8. Closing an object
