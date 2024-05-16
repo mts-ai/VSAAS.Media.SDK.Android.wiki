@@ -127,6 +127,25 @@ CloudPlayerSDK object or a ready-made RTMP(S) URL obtained through the correspon
     mediaCapture.close()
 ```    
 
+## Additional features ##
+1. Additional processing of input audio data.
+   If you want to further modify the data received from the microphone,
+   you can take advantage of the built-in support for ffmpeg filters
+   https://ffmpeg.org/ffmpeg-filters.html#Audio-Filters
+   
+   For example, quite often, it is necessary to normalize audio data.
+   To do this, you can use the dynaudnorm filter.
+   http://underpop.online.fr/f/ffmpeg/help/dynaudnorm.htm.gz
+   by enabling additional processing and adding a filter to the list as shown below:
+```Java    
+    mediaCaptureConfig.setAdvancedAudioInputEnablePreprocessing(1);
+
+    ArrayList<Pair<String, String>> filters = new ArrayList<>();
+    filters.add(new Pair<>("dynaudnorm", "framelen=160"));
+    //filters.add(new Pair<>("dynaudnorm", "framelen=23:gausssize=5:peak=0.80:maxgain=10:targetrms=1"));
+    mediaCaptureConfig.setAdvancedAudioInputPreprocessingFilters(filters);
+```    
+
 ## Documentation and examples ##
 1. For more information about the backward audio channel, see the wiki
    https://github.com/mts-ai/VSAAS.Media.SDK.Android/wiki
