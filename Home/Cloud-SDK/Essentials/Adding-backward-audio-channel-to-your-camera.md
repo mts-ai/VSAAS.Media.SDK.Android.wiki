@@ -141,7 +141,7 @@ CloudPlayerSDK object or a ready-made RTMP(S) URL obtained through the correspon
     mediaCaptureConfig.setAdvancedAudioInputEnablePreprocessing(1);
 
     ArrayList<Pair<String, String>> filters = new ArrayList<>();
-    filters.add(new Pair<>("dynaudnorm", "framelen=160"));
+    filters.add(new Pair<>("dynaudnorm", "framelen=160:gausssize=5"));
     //filters.add(new Pair<>("dynaudnorm", "framelen=23:gausssize=5:peak=0.80:maxgain=10:targetrms=1"));
     mediaCaptureConfig.setAdvancedAudioInputPreprocessingFilters(filters);
 ```    
